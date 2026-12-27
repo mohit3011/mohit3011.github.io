@@ -1,90 +1,533 @@
----
-layout: default
-permalink: /
-redirect_from: [/about/, /about.html]
----
-{% assign p = site.data.profile %}
-<section class="hero" id="top">
-  <div class="field"><canvas id="light" aria-hidden="true"></canvas></div>
-  <div class="hero-text">
-    <h1>{% assign words = p.name | split: ' ' %}{% for w in words %}<span class="rise"><span style="--i:{{ forloop.index0 }}">{{ w }}</span></span>{% unless forloop.last %}&#32;{% endunless %}{% endfor %}</h1>
-    <p class="intro">{{ p.intro }}</p>
-    <p class="acts"><a class="pill solid" href="#publications">Read my work</a><a class="pill" href="mailto:{{ p.email }}">Get in touch</a></p>
-  </div>
-  <button class="pill motion" id="motion" type="button" hidden>Pause motion</button>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohit Chandra</title>
+  <meta name="description" content="Final-year CS PhD candidate at Georgia Tech, bringing human lived experience into generative AI for mental health.">
+  <meta property="og:title" content="Mohit Chandra">
+  <meta property="og:description" content="Final-year CS PhD candidate at Georgia Tech, bringing human lived experience into generative AI for mental health.">
+  <meta property="og:image" content="https://mohit3011.github.io/images/profile-web.jpg">
+  <meta property="og:url" content="https://mohit3011.github.io/">
+  <link rel="canonical" href="https://mohit3011.github.io/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
 
-<section class="wrap about" id="about">
-  <figure class="in">
-    <img src="{{ p.photo | relative_url }}" width="720" height="720" alt="Portrait of {{ p.name }}">
-    <figcaption>{{ p.location }}<br>{{ p.tagline }}</figcaption>
-  </figure>
-  <div class="bio in">{% for para in p.bio %}<p>{% include inline.html text=para %}</p>{% endfor %}
-    <ul class="links">{% for l in p.links %}<li><a class="pill" href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul>
-  </div>
-</section>
+<!-- The soft colors drifting behind the top of the page -->
+<div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<section class="wrap" id="research">
-  <h2 class="big in">Lived experience at the heart of generative AI</h2>
-  <ol class="threads">{% for t in p.threads %}
-    <li class="card" style="--i:{{ forloop.index0 }}">
-      <h3>{{ t.title }}</h3>
-      {% include art.html name=t.art %}
-      <p>{{ t.text }}</p>
-      <p class="next">Then {{ t.next }} <span aria-hidden="true">{% if forloop.last %}↺{% else %}→{% endif %}</span></p>
-    </li>{% endfor %}
-  </ol>
-</section>
+<nav aria-label="Sections">
+  <a href="#news">News</a>
+  <a href="#publications">Publications</a>
+  <a href="#experience">Experience</a>
+  <button type="button" id="motion" hidden>Pause motion</button>
+  <button type="button" id="theme" hidden>Dark</button>
+</nav>
 
-<section class="wrap two" id="news">
-  <h2>News</h2>
-  <div>
-    <ol class="news" id="news-list">{% for n in site.data.news %}
-      <li><span class="when">{{ n.date }}</span><span>{% include inline.html text=n.text %}</span></li>{% endfor %}
-    </ol>
-    <button class="pill" id="more-news" type="button" hidden>Show older news</button>
-  </div>
-</section>
+<main>
 
-<section class="wrap" id="publications">
-  <div class="head">
-    <h2>Publications</h2>
-    <div class="seg" id="view" role="group" aria-label="Which publications to show" hidden>
-      <button type="button" data-view="selected" aria-pressed="true">Selected</button><button type="button" data-view="all" aria-pressed="false">All {{ site.data.publications | size }}</button>
+  <!-- ==================== ABOUT ==================== -->
+  <header class="about">
+    <h1>Mohit Chandra</h1>
+
+    <div class="bio">
+      <p>I'm a final-year CS PhD candidate in the School of Interactive Computing at <a href="https://www.gatech.edu/">Georgia Tech</a>, advised by <a href="http://www.munmund.net/">Prof. Munmun De Choudhury</a>.</p>
+      <p>My research brings together <b>natural language processing</b>, sociology, and psychology to build methods for assessing and integrating <b>human lived experience</b> into generative AI used for mental health and social–emotional support.</p>
+      <p>My work has appeared at ACL, The Web Conference, NAACL, EMNLP, ACM FAccT, AIES, ICWSM, WebSci, and COLING, and has been featured in <a href="https://www.scientificamerican.com/article/chatbots-medical-questions-language/">Scientific American</a> and <a href="https://theworld.org/segments/2024/04/04/chatbots-making-mistakes-when-translating-medical-advice-in-some-languages">The World</a>. Before Georgia Tech, I earned a B.Tech (Honours) and M.S. in CSE from <a href="https://www.iiit.ac.in/">IIIT Hyderabad</a>, advised by <a href="https://precog.iiit.ac.in/">Prof. Ponnurangam Kumaraguru</a> and <a href="https://www.iiit.ac.in/people/faculty/m.shrivastava/">Dr. Manish Shrivastava</a>.</p>
     </div>
-  </div>
-  {% assign tags = '' | split: '' %}{% for pub in site.data.publications %}{% assign tags = tags | concat: pub.tags %}{% endfor %}{% assign tags = tags | uniq | sort %}
-  <div class="chips" id="tags" role="group" aria-label="Filter by topic" hidden>{% for t in tags %}<button type="button" data-tag="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}</div>
-  <div id="pubs">
-  {% assign years = site.data.publications | group_by: 'year' %}{% for y in years %}
-    <section class="year"><h3>{{ y.name }}</h3>
-    <ul>{% for pub in y.items %}
-      <li class="pub" data-selected="{{ pub.selected | default: false }}" data-tags="{{ pub.tags | join: '|' }}">
-        <p class="venue">{{ pub.venue }}</p>
+
+    <aside>
+      <img src="images/profile-web.jpg" width="720" height="720" alt="Portrait of Mohit Chandra">
+      <p class="buttons">
+        <a href="mailto:mchandra9@gatech.edu">Email me</a>
+        <a href="files/Mohit_CV.pdf">CV</a>
+      </p>
+      <ul class="profiles">
+        <li><a href="https://scholar.google.co.in/citations?user=aZ9xHEQAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://www.semanticscholar.org/author/Mohit-Chandra/32556330">Semantic Scholar</a></li>
+        <li><a href="https://github.com/mohit3011">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mohit-chandra-a05508a6">LinkedIn</a></li>
+        <li><a href="https://twitter.com/mohit__30">Twitter</a></li>
+        <li><a href="https://instagram.com/mohit_.30">Instagram</a></li>
+      </ul>
+    </aside>
+  </header>
+
+
+  <!-- ==================== RESEARCH ==================== -->
+  <section id="research">
+    <h2>Research</h2>
+    <ol class="threads">
+      <li>
+        <h3>Measuring lived experience</h3>
+        <p>Metrics for assessing how well generative AI captures and respects human lived experience.</p>
+      </li>
+      <li>
+        <h3>Operationalizing stakeholder insight</h3>
+        <p>Frameworks for eliciting insights from patients, clinicians, and users, and for generating grounded synthetic data.</p>
+      </li>
+      <li>
+        <h3>Aligning with people</h3>
+        <p>Integrating those insights into model alignment and response generation for safer social–emotional AI.</p>
+      </li>
+    </ol>
+  </section>
+
+
+  <!-- ==================== NEWS ====================
+       Newest first. To add an item, copy one <li> line to the top.
+       Only the first 6 show until a visitor clicks "Show older news". -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><time>Nov 2026</time> <p>New preprint: <i>Remembering Is Not Enough</i>, on timing and omission in longitudinal AI mental health support (<a href="https://arxiv.org/abs/2611.08721">arXiv</a>).</p></li>
+      <li><time>Oct 2026</time> <p>Selected as an <b>IPaT Ph.D. Foley Scholar 2026</b>, Georgia Tech's highest honor for PhD contributions to computing research. <a href="https://news.research.gatech.edu/2026/11/04/foley-scholar-winners-and-finalists">Announcement</a></p></li>
+      <li><time>Sep 2026</time> <p>Passed my PhD thesis proposal. Officially a PhD candidate!</p></li>
+      <li><time>Sep 2026</time> <p>New preprints: <i>Aligning with Lived Experience</i> (<a href="https://arxiv.org/abs/2609.21075">arXiv</a>) and <i>CliniCIRCA</i> (<a href="https://arxiv.org/abs/2609.19585">arXiv</a>).</p></li>
+      <li><time>May 2026</time> <p>Started as an Applied Scientist intern in Microsoft's <b>Outlook × Copilot</b> group.</p></li>
+      <li><time>Apr 2026</time> <p><i>Reasoning Is Not All You Need</i> accepted to <b>ACL 2026 (Main)</b>.</p></li>
+      <li><time>Mar 2026</time> <p>Crossed 500 citations on <a href="https://scholar.google.co.in/citations?hl=en&amp;user=aZ9xHEQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</p></li>
+      <li><time>Oct 2025</time> <p>Received the <b>Google Academic Research Award 2025</b>, as a collaborator, for research on safer AI companionship.</p></li>
+      <li><time>Sep 2025</time> <p>Started as an Applied Scientist intern in Amazon's <b>Applied AI</b> group, and attended the <a href="https://www.heidelberg-laureate-forum.org/forum/12th-hlf-2025/">12th Heidelberg Laureate Forum</a>.</p></li>
+      <li><time>Jul 2025</time> <p>Three papers accepted: <i>Towards Experience-Centered AI</i> (<a href="https://arxiv.org/abs/2508.06849">arXiv</a>) and a framework for vertical AI systems (<a href="https://arxiv.org/abs/2504.02793">arXiv</a>) at <b>AIES 2025</b>, and <i>MedHalu</i> (<a href="https://arxiv.org/abs/2409.19492">arXiv</a>) at <b>ICWSM 2026</b>.</p></li>
+      <li><time>May 2025</time> <p>New preprint: <i>Reasoning Is Not All You Need</i> (<a href="https://arxiv.org/abs/2505.20201">arXiv</a>).</p></li>
+      <li><time>Apr 2025</time> <p><i>From Lived Experience to Insight</i> accepted to <b>ACM FAccT 2025</b> (<a href="https://arxiv.org/abs/2412.07951">arXiv</a>), plus a new preprint on the longitudinal social and emotional use of AI (<a href="https://arxiv.org/abs/2504.14112">arXiv</a>).</p></li>
+      <li><time>Jan 2025</time> <p><i>Lived Experience Not Found</i> accepted to <b>NAACL 2025</b> (<a href="https://arxiv.org/abs/2410.19155">arXiv</a>). Also gave a talk at the Microsoft Research AI &amp; Society series.</p></li>
+      <li><time>Oct 2024</time> <p><i>ReadMe++</i> accepted to <b>EMNLP 2024</b> (<a href="https://aclanthology.org/2024.emnlp-main.682.pdf">paper</a>).</p></li>
+      <li><time>May 2024</time> <p>Started a research internship with the <b>HCAIX</b> group at Microsoft Research.</p></li>
+      <li><time>Apr 2024</time> <p>Passed my PhD qualifiers at Georgia Tech.</p></li>
+      <li><time>Jan 2024</time> <p><i>Better to Ask in English</i> accepted to <b>The Web Conference 2024</b> (<a href="https://dl.acm.org/doi/pdf/10.1145/3589334.3645643">paper</a>).</p></li>
+      <li><time>Oct 2023</time> <p>New preprint on the humans behind online misinformation during COVID-19 (<a href="https://arxiv.org/abs/2310.08483">arXiv</a>).</p></li>
+      <li><time>Jan 2023</time> <p>Remote-work favorability study accepted to <b>WebSci '23</b> (<a href="https://dl.acm.org/doi/10.1145/3578503.3583602">paper</a>).</p></li>
+      <li><time>Aug 2022</time> <p>Joined Georgia Tech as a CS PhD student.</p></li>
+      <li><time>Jul 2021</time> <p>Islamophobia on Twitter during COVID-19 accepted to <b>HT '21</b> (<a href="https://dl.acm.org/doi/10.1145/3465336.3475111">paper</a>).</p></li>
+      <li><time>Jun 2021</time> <p>Invited speaker at the Girl Up Ahsaas AI/ML Venture event.</p></li>
+    </ul>
+    <button type="button" id="more-news" hidden>Show older news</button>
+  </section>
+
+
+  <!-- ==================== PUBLICATIONS ====================
+       Newest first. To add a paper, copy one <article> block.
+         class="pub selected"   shows it under "Selected" (leave out "selected" otherwise)
+         data-topics="A, B"     the topic buttons are made from these
+       The <img> and <details> parts are optional. README.md has a blank block to copy. -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="filters" id="filters" hidden></div>
+    <p class="note">* Equal contribution</p>
+
+    <article class="pub" data-topics="Mental health, LLM evaluation">
+      <div>
+        <h3>Remembering Is Not Enough: Evaluating Timing and Omission in Longitudinal AI Mental Health Support</h3>
+        <p class="authors">Eli Min, <b>Mohit Chandra</b>, Aamogh Sawant, Mengting Tu, Freya Lin, Ridwan Shams Khan, Reigna El-Yashruti, Christopher L. Smith, Mark Kalinich, John Torous, Munmun De Choudhury</p>
+        <p class="venue"><b>Preprint, 2026</b></p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2611.08721">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub selected" data-topics="Mental health, Lived experience">
+      <img src="images/papers/aligning.png" width="640" height="229" loading="lazy" alt="Diagram from the paper: how peer support posts become the COPES dataset">
+      <div>
+        <h3>Aligning with Lived Experience: Heterogeneous Benefits of Fine Tuning in Mental Health Support Generation</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Nabin Kim, Eli Min, Aamogh Sawant, Tanmay Sutar, Munmun De Choudhury</p>
+        <p class="venue"><b>Preprint, 2026</b></p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2609.21075">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Mental health, Health">
+      <div>
+        <h3>CliniCIRCA: A Modular LLM Framework for Constructing Longitudinal Mental Health Patient Journeys from Raw EHR Narratives</h3>
+        <p class="authors">Aiwei Ivy Zhang, Nimra Ishfaq, <b>Mohit Chandra</b>, Santiago Alvarez Lesmes, Adam Coscia, Khatiya Chelidze Moon, Xiaohan Ding, Munmun De Choudhury</p>
+        <p class="venue"><b>Preprint, 2026</b></p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2609.19585">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub selected" data-topics="Mental health, LLM evaluation">
+      <img src="images/papers/reasoning.png" width="455" height="339" loading="lazy" alt="Sample patient and assistant messages from the MHSD dataset">
+      <div>
+        <h3>Reasoning Is Not All You Need: Examining LLMs for Multi-Turn Mental Health Conversations</h3>
+        <p class="authors"><b>Mohit Chandra*</b>, Siddharth Sriraman*, Harneet Singh Khanuja, Yiqiao Jin, Munmun De Choudhury</p>
+        <p class="venue"><b>ACL 2026</b> Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Main)</p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2505.20201">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Health, LLM evaluation">
+      <div>
+        <h3>Can I Take Another Dose? DoseBench: Evaluating LLM Decision-Making in OTC Dosing QA</h3>
+        <p class="authors">Maroof Kousar, Jinsung Han, <b>Mohit Chandra</b>, Munmun De Choudhury, Yibo Hu</p>
+        <p class="venue"><b>Preprint, 2026</b></p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2606.04262">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Mental health">
+      <div>
+        <h3>User Perceptions of an LLM-Based Chatbot for Cognitive Reappraisal of Stress: Feasibility Study</h3>
+        <p class="authors">Ananya Bhattacharjee, Jina Suh, <b>Mohit Chandra</b>, Javier Hernandez</p>
+        <p class="venue"><b>JMIR Human Factors, 2026</b></p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2601.00570">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Health, LLM evaluation">
+      <div>
+        <h3>MedHalu: Hallucinations in Responses to Healthcare Queries by Large Language Models</h3>
+        <p class="authors">Vibhor Agarwal, Yiqiao Jin, <b>Mohit Chandra</b>, Munmun De Choudhury, Srijan Kumar, Nishanth Sastry</p>
+        <p class="venue"><b>ICWSM 2026</b> International AAAI Conference on Web and Social Media</p>
+        <p class="links">
+          <a href="https://ojs.aaai.org/index.php/ICWSM/article/view/42623">Paper</a>
+          <a href="https://arxiv.org/abs/2409.19492">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub selected" data-topics="Lived experience">
+      <img src="images/papers/experience.png" width="520" height="510" loading="lazy" alt="Diagram of the overlapping dimensions of lived experience">
+      <div>
+        <h3>Towards Experience-Centered AI: A Framework for Integrating Lived Experience in Design and Development</h3>
+        <p class="authors">Sanjana Gautam, <b>Mohit Chandra</b>, Ankolika De, Tatiana Chakravorti, Girik Malik, Munmun De Choudhury</p>
+        <p class="venue"><b>AIES 2025</b> AAAI/ACM Conference on AI, Ethics, and Society</p>
+        <p class="links">
+          <a href="https://ojs.aaai.org/index.php/AIES/article/view/36611">Paper</a>
+          <a href="https://arxiv.org/abs/2508.06849">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="LLM evaluation">
+      <div>
+        <h3>A Framework for Situating Innovations, Opportunities, and Challenges in Advancing Vertical Systems with Large AI Models</h3>
+        <p class="authors">Gaurav Verma, Jiawei Zhou, <b>Mohit Chandra</b>, Srijan Kumar, Munmun De Choudhury</p>
+        <p class="venue"><b>AIES 2025</b> AAAI/ACM Conference on AI, Ethics, and Society</p>
+        <p class="links">
+          <a href="https://ojs.aaai.org/index.php/AIES/article/view/36739">Paper</a>
+          <a href="https://arxiv.org/abs/2504.02793">arXiv</a>
+          <a href="https://gaurav22verma.github.io/vertical-systems-with-large-ai-models/">Project page</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub selected" data-topics="Mental health, Lived experience">
+      <img src="images/papers/risks.png" width="640" height="351" loading="lazy" alt="The paper’s taxonomy: AI behavior, psychological impact and user context">
+      <div>
+        <h3>From Lived Experience to Insight: Unpacking the Psychological Risks of Using AI Conversational Agents</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Suchismita Naik, Denae Ford, Ebele Okoli, Munmun De Choudhury, Mahsa Ershadi, Gonzalo Ramos, Javier Hernandez, Ananya Bhattacharjee, Shahed Warreth, Jina Suh</p>
+        <p class="venue"><b>FAccT 2025</b> ACM Conference on Fairness, Accountability, and Transparency</p>
+        <p class="links">
+          <a href="https://dl.acm.org/doi/10.1145/3715275.3732063">Paper</a>
+          <a href="https://arxiv.org/abs/2412.07951">arXiv</a>
+          <a href="files/Psych_Risk_Taxonomy.pdf">PDF</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>Recent gains in popularity of AI conversational agents have led to their increased use for improving productivity and supporting well-being. While previous research has aimed to understand the risks associated with interactions with AI conversational agents, these studies often fall short in capturing the lived experiences of individuals. Additionally, psychological risks have often been presented as a sub-category within broader AI-related risks in past taxonomy works, leading to under-representation of the impact of psychological risks of AI use. To address these challenges, our work presents a novel risk taxonomy focusing on psychological risks of using AI gathered through the lived experiences of individuals. We employed a mixed-method approach, involving a comprehensive survey with 283 people with lived mental health experience and workshops involving experts with lived experience to develop a psychological risk taxonomy. Our taxonomy features 19 AI behaviors, 21 negative psychological impacts, and 15 contexts related to individuals. Additionally, we propose a novel multi-path vignette-based framework for understanding the complex interplay between AI behaviors, psychological impacts, and individual user contexts. Finally, based on the feedback obtained from the workshop sessions, we present design recommendations for developing safer and more robust AI agents. Our work offers an in-depth understanding of the psychological risks associated with AI conversational agents and provides actionable recommendations for policymakers, researchers, and developers.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub selected" data-topics="Mental health, AI companionship">
+      <img src="images/papers/longitudinal.png" width="640" height="237" loading="lazy" alt="Charts of change in attachment over the five-week study">
+      <div>
+        <h3>Longitudinal Study on Social and Emotional Use of AI Conversational Agent</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Javier Hernandez, Gonzalo Ramos, Mahsa Ershadi, Ananya Bhattacharjee, Judith Amores, Ebele Okoli, Ann Paradiso, Shahed Warreth, Jina Suh</p>
+        <p class="venue"><b>Preprint, 2025</b></p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2504.14112">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub selected" data-topics="Mental health, Lived experience, LLM evaluation">
+      <img src="images/papers/adverse-reactions.png" width="640" height="304" loading="lazy" alt="Overview of the two tasks and the ADRA framework">
+      <div>
+        <h3>Lived Experience Not Found: LLMs Struggle to Align with Experts on Addressing Adverse Drug Reactions from Psychiatric Medication Use</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Siddharth Sriraman, Gaurav Verma, Harneet Singh Khanuja, Jose Suarez Campayo, Zihang Li, Michael L. Birnbaum, Munmun De Choudhury</p>
+        <p class="venue"><b>NAACL 2025</b> Annual Conference of the Nations of the Americas Chapter of the ACL</p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2410.19155">arXiv</a>
+          <a href="files/llm_adr_paper.pdf">PDF</a>
+          <a href="https://github.com/mohit3011/Lived-Experience-Not-Found">Code</a>
+          <a href="lived_experience_not_found_blog/">Blog post</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>Adverse Drug Reactions (ADRs) from psychiatric medications are the leading cause of hospitalizations among mental health patients. With healthcare systems and online communities facing limitations in resolving ADR-related issues, Large Language Models (LLMs) have the potential to fill this gap. Despite the increasing capabilities of LLMs, past research has not explored their capabilities in detecting ADRs related to psychiatric medications or in providing effective harm reduction strategies. To address this, we introduce the Psych-ADR benchmark and the Adverse Drug Reaction Response Assessment (ADRA) framework to systematically evaluate LLM performance in detecting ADR expressions and delivering expert-aligned mitigation strategies. Our analyses show that LLMs struggle with understanding the nuances of ADRs and differentiating between types of ADRs. While LLMs align with experts in terms of expressed emotions and tone of the text, their responses are more complex, harder to read, and only 70.86% aligned with expert strategies. Furthermore, they provide less actionable advice by a margin of 12.32% on average. Our work provides a comprehensive benchmark and evaluation framework for assessing LLMs in strategy-driven tasks within high-risk domains.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Multilingual, LLM evaluation">
+      <div>
+        <h3>ReadMe++: Benchmarking Multilingual Language Models for Multi-Domain Readability Assessment</h3>
+        <p class="authors">Tarek Naous, Michael J. Ryan, Anton Lavrouk, <b>Mohit Chandra</b>, Wei Xu</p>
+        <p class="venue"><b>EMNLP 2024</b> Conference on Empirical Methods in Natural Language Processing</p>
+        <p class="links">
+          <a href="https://aclanthology.org/2024.emnlp-main.682.pdf">Paper</a>
+          <a href="https://arxiv.org/abs/2305.14463">arXiv</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>We present a comprehensive evaluation of large language models for multilingual readability assessment. Existing evaluation resources lack domain and language diversity, limiting the ability for cross-domain and cross-lingual analyses. This paper introduces ReadMe++, a multilingual multi-domain dataset with human annotations of 9757 sentences in Arabic, English, French, Hindi, and Russian, collected from 112 different data sources. This benchmark will encourage research on developing robust multilingual readability assessment methods. Using ReadMe++, we benchmark multilingual and monolingual language models in the supervised, unsupervised, and few-shot prompting settings. The domain and language diversity in ReadMe++ enable us to test more effective few-shot prompting, and identify shortcomings in state-of-the-art unsupervised methods. Our experiments also reveal exciting results of superior domain generalization and enhanced cross-lingual transfer capabilities by models trained on ReadMe++.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub selected" data-topics="Health, Multilingual, LLM evaluation">
+      <img src="images/papers/english.png" width="640" height="301" loading="lazy" alt="Diagram of the correctness, consistency and verifiability checks">
+      <div>
+        <h3>Better to Ask in English: Cross-Lingual Evaluation of Large Language Models for Healthcare Queries</h3>
+        <p class="authors">Yiqiao Jin*, <b>Mohit Chandra*</b>, Gaurav Verma, Yibo Hu, Munmun De Choudhury, Srijan Kumar</p>
+        <p class="venue"><b>WWW 2024</b> The ACM Web Conference</p>
+        <p class="links">
+          <a href="https://dl.acm.org/doi/10.1145/3589334.3645643">Paper</a>
+          <a href="https://arxiv.org/abs/2310.13132">arXiv</a>
+          <a href="files/better_to_ask_in_english_llm.pdf">PDF</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>Large language models (LLMs) are transforming the ways the general public accesses and consumes information. Their influence is particularly pronounced in pivotal sectors like healthcare, where lay individuals are increasingly appropriating LLMs as conversational agents for everyday queries. While LLMs demonstrate impressive language understanding and generation proficiencies, concerns regarding their safety remain paramount in these high-stake domains. Moreover, the development of LLMs is disproportionately focused on English. It remains unclear how these LLMs perform in the context of non-English languages, a gap that is critical for ensuring equity in the real-world use of these systems. This paper provides a framework to investigate the effectiveness of LLMs as multilingual dialogue systems for healthcare queries. Our empirically derived framework XlingEval focuses on three fundamental criteria for evaluating LLM responses to naturalistic human-authored health-related questions: correctness, consistency, and verifiability. Through extensive experiments on four major global languages, including English, Spanish, Chinese, and Hindi, spanning three expert-annotated large health Q&amp;A datasets, and through an amalgamation of algorithmic and human-evaluation strategies, we found a pronounced disparity in LLM responses across these languages, indicating a need for enhanced cross-lingual capabilities. We further propose XLingHealth, a cross-lingual benchmark for examining the multilingual capabilities of LLMs in the healthcare context. Our findings underscore the pressing need to bolster the cross-lingual capacities of these models, and to provide an equitable information ecosystem accessible to all.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Online harms">
+      <div>
+        <h3>Understanding the Humans Behind Online Misinformation: An Observational Study Through the Lens of the COVID-19 Pandemic</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Anush Mattapalli, Munmun De Choudhury</p>
+        <p class="venue"><b>Preprint, 2023</b></p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2310.08483">arXiv</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Workplace">
+      <div>
+        <h3>What Makes Some Workplaces More Favorable to Remote Work? Unpacking Employee Experiences During COVID-19 Via Glassdoor</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Munmun De Choudhury</p>
+        <p class="venue"><b>WebSci 2023</b> ACM Web Science Conference</p>
+        <p class="links">
+          <a href="https://dl.acm.org/doi/10.1145/3578503.3583602">Paper</a>
+          <a href="files/GlassDoor_Remote_Work.pdf">PDF</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>The COVID-19 pandemic has altered the working culture at various organizations; what began as a public health safety measure, remote work is continuing to reshape work in America and beyond. However, remote work has fared differently for different workers and for different organizations, contributing to better work-life balance for some, while increased burnout for others. What aspects of an organizations culture make it less or more favorable to remote work? We answer this question by creating, analyzing, and subsequently releasing a large dataset of employee reviews shared anonymously on Glassdoor. Adopting a worker-centered approach grounded in organizational culture theory, we extract organizational cultural factors salient in the language of employee reviews of 52 Fortune 500 companies. Through a prediction task, we identify what distinguishes companies perceived to be desirable for remote work versus others, noted in company rankings following the pandemic. Our dataset and findings can serve to be valuable evidence-base and resources for efforts to define a new future of work post-pandemic.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Online harms">
+      <div>
+        <h3>“A Virus Has No Religion”: Analyzing Islamophobia on Twitter During the COVID-19 Outbreak</h3>
+        <p class="authors"><b>Mohit Chandra*</b>, Manvith Reddy*, Shradha Sehgal*, Saurabh Gupta, Arun Balaji Buduru, Ponnurangam Kumaraguru</p>
+        <p class="venue"><b>HT 2021</b> ACM Conference on Hypertext and Social Media</p>
+        <p class="links">
+          <a href="https://dl.acm.org/doi/10.1145/3465336.3475111">Paper</a>
+          <a href="files/A_Virus_Has_No_Religion.pdf">PDF</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>The COVID-19 pandemic has disrupted people’s lives driving them to act in fear, anxiety, and anger, leading to worldwide racist events in the physical world and online social networks. Though there are works focusing on Sinophobia during the COVID-19 pandemic, less attention has been given to the recent surge in Islamophobia. A large number of positive cases arising out of the religious Tablighi Jamaat gathering has driven people towards forming anti-Muslim communities around hashtags like #coronajihad, #tablighijamaatvirus on Twitter. In addition to the online spaces, the rise in Islamophobia has also resulted in increased hate crimes in the real world. Hence, an investigation is required to create interventions. To the best of our knowledge, we present the first large-scale quantitative study linking Islamophobia with COVID-19. In this paper, we present CoronaBias dataset which focuses on anti-Muslim hate spanning four months, with over 410,990 tweets from 244,229 unique users. We use this dataset to perform longitudinal analysis. We find the relation between the trend on Twitter with the offline events that happened over time, measure the qualitative changes in the context associated with the Muslim community, and perform macro and micro topic analysis to find prevalent topics. We also explore the nature of the content, focusing on the toxicity of the URLs shared within the tweets present in the CoronaBias dataset. Apart from the content-based analysis, we focus on user analysis, revealing that the portrayal of religion as a symbol of patriotism played a crucial role in deciding how the Muslim community was perceived during the pandemic. Through these experiments, we reveal the existence of anti-Muslim rhetoric around COVID-19 in the Indian sub-continent.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Online harms">
+      <div>
+        <h3>“Subverting the Jewtocracy”: Online Antisemitism Detection Using Multimodal Deep Learning</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Dheeraj Pailla*, Himanshu Bhatia*, Aadilmehdi Sanchawala, Manish Gupta, Manish Shrivastava, Ponnurangam Kumaraguru</p>
+        <p class="venue"><b>WebSci 2021</b> ACM Web Science Conference</p>
+        <p class="links">
+          <a href="https://dl.acm.org/doi/10.1145/3447535.3462502">Paper</a>
+          <a href="files/Subverting_the_Jewtocracy.pdf">PDF</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>The exponential rise of online social media has enabled the creation, distribution, and consumption of information at an unprecedented rate. However, it has also led to the burgeoning of various forms of online abuse. Increasing cases of online antisemitism have become one of the major concerns because of its socio-political consequences. Unlike other major forms of online abuse like racism, sexism, etc., online antisemitism has not been studied much from a machine learning perspective. To the best of our knowledge, we present the first work in the direction of automated multimodal detection of online antisemitism. The task poses multiple challenges that include extracting signals across multiple modalities, contextual references, and handling multiple aspects of antisemitism. Unfortunately, there does not exist any publicly available benchmark corpus for this critical task. Hence, we collect and label two datasets with 3,102 and 3,509 social media posts from Twitter and Gab respectively. Further, we present a multimodal deep learning system that detects the presence of antisemitic content and its specific antisemitism category using text and images from posts. We perform an extensive set of experiments on the two datasets to evaluate the efficacy of the proposed system. Finally, we also present a qualitative analysis of our study.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Online harms">
+      <div>
+        <h3>Towards a More Holistic Approach on Online Abuse and Antisemitism</h3>
+        <p class="authors"><b>Mohit Chandra</b></p>
+        <p class="venue"><b>MS Thesis, 2021</b> Master's thesis, International Institute of Information Technology Hyderabad</p>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Online harms">
+      <div>
+        <h3>AbuseAnalyzer: Abuse Detection, Severity and Target Prediction for Gab Posts</h3>
+        <p class="authors"><b>Mohit Chandra</b>, Ashwin Pathak, Eesha Dutta, Paryul Jain, Manish Gupta, Manish Shrivastava, Ponnurangam Kumaraguru</p>
+        <p class="venue"><b>COLING 2020</b> International Conference on Computational Linguistics</p>
+        <p class="links">
+          <a href="https://aclanthology.org/2020.coling-main.552/">Paper</a>
+          <a href="files/Abuse_Analyser.pdf">PDF</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>While extensive popularity of online social media platforms has made information dissemination faster, it has also resulted in widespread online abuse of different types like hate speech, offensive language, sexist and racist opinions, etc. Detection and curtailment of such abusive content is critical for avoiding its psychological impact on victim communities, and thereby preventing hate crimes. Previous works have focused on classifying user posts into various forms of abusive behavior. But there has hardly been any focus on estimating the severity of abuse and the target. In this paper, we present a first of the kind dataset with 7,601 posts from Gab which looks at online abuse from the perspective of presence of abuse, severity and target of abusive behavior. We also propose a system to address these tasks, obtaining an accuracy of ∼80% for abuse presence, ∼82% for abuse target prediction, and ∼65% for abuse severity prediction.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="pub" data-topics="Machine learning">
+      <div>
+        <h3>Exact Passive-Aggressive Algorithms for Ordinal Regression Using Interval Labels</h3>
+        <p class="authors">Naresh Manwani, <b>Mohit Chandra</b></p>
+        <p class="venue"><b>IEEE TNNLS, 2020</b> IEEE Transactions on Neural Networks and Learning Systems, 31(9)</p>
+        <p class="links">
+          <a href="https://ieeexplore.ieee.org/abstract/document/8867949">Paper</a>
+          <a href="files/Exact_Passive_Aggressive_Algorithms.pdf">PDF</a>
+        </p>
+        <details>
+          <summary>Abstract</summary>
+          <p>In this article, we propose exact passive-aggressive (PA) online algorithms for ordinal regression. The proposed algorithms can be used even when we have interval labels instead of actual labels for example. The proposed algorithms solve a convex optimization problem at every trial. We find an exact solution to those optimization problems to determine the updated parameters. We propose a support class algorithm (SCA) that finds the active constraints using the Karush-Kuhn-Tucker (KKT) conditions of the optimization problems. These active constraints form a support set, which determines the set of thresholds that need to be updated. We derive update rules for PA, PA-I, and PA-II. We show that the proposed algorithms maintain the ordering of the thresholds after every trial. We provide the mistake bounds of the proposed algorithms in both ideal and general settings. We also show experimentally that the proposed algorithms successfully learn accurate classifiers using interval labels as well as exact labels. The proposed algorithms also do well compared to other approaches.</p>
+        </details>
+      </div>
+    </article>
+  </section>
+
+
+  <!-- ==================== AWARDS ==================== -->
+  <section id="awards">
+    <h2>Honors and awards</h2>
+    <ul class="rows">
+      <li>
+        <time>2026</time>
         <div>
-          <h4>{{ pub.title }}</h4>
-          <p class="authors">{% for a in pub.authors %}{% assign bare = a | remove: '*' %}{% if bare == p.name %}<b>{{ bare }}</b>{% else %}{{ bare }}{% endif %}{% if a contains '*' %}*{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-          {% if pub.venueFull %}<p class="venue-full">{{ pub.venueFull }}</p>{% endif %}
-          {% if pub.links %}<p class="refs">{% for l in pub.links %}{% case l[0] %}{% when 'arxiv' %}{% assign name = 'arXiv' %}{% when 'pdf' %}{% assign name = 'PDF' %}{% when 'page' %}{% assign name = 'Abstract' %}{% else %}{% assign name = l[0] | capitalize %}{% endcase %}{% if l[1] contains '://' %}{% assign u = l[1] %}{% else %}{% assign u = l[1] | prepend: '/' | relative_url %}{% endif %}<a href="{{ u }}">{{ name }}</a>{% endfor %}</p>{% endif %}
+          <h3><a href="https://news.research.gatech.edu/2026/11/04/foley-scholar-winners-and-finalists">IPaT Ph.D. Foley Scholar</a></h3>
+          <p>Georgia Tech's highest award recognizing PhD contributions to computing research.</p>
         </div>
-      </li>{% endfor %}
-    </ul></section>{% endfor %}
-  </div>
-  <p class="note">* equal contribution</p>
-</section>
+      </li>
 
-<section class="band" id="awards"><div class="wrap">
-  <h2>Honors and awards</h2>
-  <ul class="awards">{% for a in site.data.awards %}
-    <li class="in" style="--i:{{ forloop.index0 }}"><span class="when">{{ a.year }}</span>
-      <h3>{% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</h3>
-      <p>{{ a.org }}</p>{% if a.text %}<p>{{ a.text }}</p>{% endif %}</li>{% endfor %}
-  </ul>
-</div></section>
+      <li>
+        <time>2025</time>
+        <div>
+          <h3>Google Academic Research Award</h3>
+          <p>Google Research. Received as a collaborator, for research on safer AI companionship.</p>
+        </div>
+      </li>
 
-<section class="wrap two" id="experience">
-  <h2>Experience</h2>
-  <ol class="jobs">{% for x in site.data.experience %}
-    <li><span class="when">{{ x.when }}</span><div><h3>{{ x.role }}</h3><p class="org">{{ x.org }}</p><p>{{ x.text }}</p></div></li>{% endfor %}
-  </ol>
-</section>
+      <li>
+        <time>2025</time>
+        <div>
+          <h3><a href="https://www.heidelberg-laureate-forum.org/forum/12th-hlf-2025/">Young Researcher, 12th Heidelberg Laureate Forum</a></h3>
+          <p>Heidelberg Laureate Forum Foundation. One of 100 computer science students selected worldwide.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li>
+        <time>2022 – now</time>
+        <div>
+          <h3>PhD Candidate, <span>Georgia Tech, School of Interactive Computing</span></h3>
+          <p>Advised by Prof. Munmun De Choudhury.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2026</time>
+        <div>
+          <h3>Applied Scientist Intern, <span>Microsoft, Outlook × Copilot</span></h3>
+          <p>AI safety and red-teaming, with Dr. Alex Williams, Dr. Hyeonsu B. Kang, and Dr. Vivian Lai.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2025 – 2026</time>
+        <div>
+          <h3>Applied Scientist Intern, <span>Amazon, Applied AI</span></h3>
+          <p>Built a hybrid-LLM routing protocol for agentic tool calls, with Dr. Francesco Carbone and Hitesh Arora.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2024</time>
+        <div>
+          <h3>Research Intern, <span>Microsoft Research, HCAIX</span></h3>
+          <p>Studied the psychological effects of conversational AI, with Dr. Jina Suh and Dr. Javier Hernandez.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2020 – 2022</time>
+        <div>
+          <h3>Software Engineer, <span>Microsoft IDC</span></h3>
+          <p>Language models for speech recognition and Bing developer answers.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2021 – 2022</time>
+        <div>
+          <h3>External Research Associate, <span>Georgia Tech</span></h3>
+          <p>Workplace culture during COVID-19, with Prof. De Choudhury.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2021 – 2022</time>
+        <div>
+          <h3>External Collaborator, <span>Singapore Management University</span></h3>
+          <p>Online Islamophobia in South Asia, with Dr. Jisun An.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2018 – 2020</time>
+        <div>
+          <h3>Research Assistant, <span>IIIT Hyderabad, Precog</span></h3>
+          <p>Content moderation, hate speech, and antisemitism detection, with Prof. Kumaraguru.</p>
+        </div>
+      </li>
+
+      <li>
+        <time>2017 – 2020</time>
+        <div>
+          <h3>Teaching Assistant, <span>IIIT Hyderabad</span></h3>
+          <p>AI, software systems, operating systems, and distributed systems.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Researcher, photographer, football fan, and part-time home cook.</p>
+  <p>Atlanta, GA. Updated December 2026.</p>
+</footer>
+
+</body>
+</html>
