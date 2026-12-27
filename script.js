@@ -8,18 +8,17 @@ const NEWS_SHOWN = 6; // how many news items show before "Show older news"
 const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 
-// ---------- Light / dark button ----------
-const systemDark = matchMedia('(prefers-color-scheme: dark)');
-if (recall('theme')) root.dataset.theme = recall('theme');
-const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
-const labelTheme = () => { $('theme').innerHTML = (isDark() ? 'Light' : 'Dark') + '<span> mode</span>'; };
-$('theme').onclick = () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  remember('theme', root.dataset.theme);
-  labelTheme();
+// ---------- Light / dark button (the site opens in light mode) ----------
+const isDark = () => root.dataset.mode === 'dark';
+const setMode = (mode) => {
+  root.dataset.mode = mode;
+  $('theme').innerHTML = (isDark() ? 'Light' : 'Dark') + '<span> mode</span>';
 };
-systemDark.addEventListener('change', labelTheme);
-labelTheme();
+$('theme').onclick = () => {
+  setMode(isDark() ? 'light' : 'dark');
+  remember('mode', root.dataset.mode);
+};
+setMode(recall('mode') || 'light');
 $('theme').hidden = false;
 
 // ---------- Pause the drifting colors ----------

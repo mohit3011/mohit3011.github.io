@@ -1,6 +1,6 @@
 /* ---------- Colors: light-dark(light theme, dark theme) ---------- */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: light-dark(#faf8f3, #15191d);
   --card: light-dark(#ffffff, #1d2328);
   --ink: light-dark(#191919, #eeebe4);
@@ -14,8 +14,7 @@
 
   --ease: cubic-bezier(.43, .195, .02, 1);
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-mode="dark"] { color-scheme: dark; }
 
 /* ---------- Basics ---------- */
 * { box-sizing: border-box; min-width: 0; }
