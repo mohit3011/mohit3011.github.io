@@ -7,7 +7,7 @@ My personal website: plain HTML, CSS and JavaScript. There is nothing to install
 | `index.html` | **All the text on the site.** This is the file you will edit almost every time. |
 | `style.css` | Colors, fonts and layout. |
 | `script.js` | Publication filters and the ease-in as you scroll. |
-| `images/` | Portrait, tab icon, and paper figures in `images/papers/`. |
+| `images/` | Portrait, tab icon, profile icons in `images/icons/`, and paper figures in `images/papers/`. |
 | `files/` | CV and paper PDFs. |
 | `lived_experience_not_found_blog/` | The blog post about the NAACL 2025 paper. |
 | `404.html` | "Page not found" page. It also forwards addresses from the old site. |
@@ -100,6 +100,7 @@ Copy this to the top of the list under `AWARDS` or `EXPERIENCE`:
 | CV | Replace `files/Mohit_CV.pdf`, keeping the same file name. |
 | Photo | Replace `images/profile-web.jpg` with a square image, keeping the same file name. |
 | Bio, email or profile links | Edit the `ABOUT` part of `index.html`. |
+| Profile icons | They are in `images/icons/`. Get others from [simpleicons.org](https://simpleicons.org) and set `fill="#3d5f76"` in the file. |
 | Research directions | Edit the three texts in the `RESEARCH` part. Words inside the triangle are in the `<text>` tags just below them. |
 | "Updated" date | Edit the last lines of `index.html`. |
 | Colors | Edit the list at the top of `style.css`. `--paper` is the page background and `--purple` the color that appears when you point at a paper. |
