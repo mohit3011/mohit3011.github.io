@@ -6,7 +6,7 @@ abstract: 'The exponential rise of online social media has enabled the creation,
 date: '20-05-2021'
 venue: '13th ACM Web Science Conference (WebSci’21)'
 paperurl: 'https://dl.acm.org/doi/10.1145/3447535.3462502'
-paperfile: http://mohit3011.github.io/files/Subverting_the_Jewtocracy.pdf
+paperfile: /files/Subverting_the_Jewtocracy.pdf
 authors: '<b>Mohit Chandra</b>, Dheeraj Pailla*, Himanshu Bhatia*, Aadilmehdi Sanchawala, Manish Gupta, Manish Shrivastava, Ponnurangam Kumaraguru. <br>(* Authors contributed equally to this research)'
 citation: 'Mohit Chandra, Dheeraj Pailla, Himanshu Bhatia, Aadilmehdi Sanchawala, Manish Gupta, Manish Shrivastava, and Ponnurangam Kumaraguru. 2021. “Subverting the Jewtocracy”: Online Antisemitism Detection Using Multimodal Deep Learning. In 13th ACM Web Science Conference 2021 (WebSci’21), June 21–25, 2021, Virtual Event, United Kingdom. ACM, New York, NY, USA, 10 pages. https://doi.org/10.1145/3447535.3462502'
 ---

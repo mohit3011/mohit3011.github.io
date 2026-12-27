@@ -1,0 +1,27 @@
+{%- comment -%} Illustrations for the three research threads. Decorative. {%- endcomment -%}
+{%- case include.name -%}
+{%- when 'measure' -%}
+<svg class="art art-measure" viewBox="0 0 240 130" aria-hidden="true">
+  <g fill="#7fa6e8"><circle cx="38" cy="68" r="10"/><rect x="28" y="82" width="20" height="36" rx="10"/></g>
+  <g fill="#4a9fa6"><circle cx="65" cy="46" r="10"/><rect x="55" y="60" width="20" height="58" rx="10"/></g>
+  <g fill="#6bb08a"><circle cx="92" cy="58" r="10"/><rect x="82" y="72" width="20" height="46" rx="10"/></g>
+  <g fill="#e2cb62"><circle cx="119" cy="18" r="10"/><rect x="109" y="32" width="20" height="86" rx="10"/></g>
+  <g fill="#f0a861"><circle cx="146" cy="36" r="10"/><rect x="136" y="50" width="20" height="68" rx="10"/></g>
+  <g fill="#ee8d78"><circle cx="173" cy="62" r="10"/><rect x="163" y="76" width="20" height="42" rx="10"/></g>
+  <g fill="#e58aa6"><circle cx="200" cy="50" r="10"/><rect x="190" y="64" width="20" height="54" rx="10"/></g>
+</svg>
+{%- when 'gather' -%}
+<svg class="art art-gather" viewBox="0 0 240 130" aria-hidden="true">
+  <g fill="none" stroke="#19191926" class="lines"><path d="M34 26C90 26 96 65 128 65M22 66H128M40 106C90 106 96 65 128 65M66 46C96 48 100 65 128 65M70 88C98 86 102 65 128 65"/></g>
+  <circle cx="34" cy="26" r="14" fill="#ee8d78"/><circle cx="22" cy="66" r="10" fill="#7fa6e8"/><circle cx="40" cy="106" r="15" fill="#6bb08a"/><circle cx="66" cy="46" r="9" fill="#e2cb62"/><circle cx="70" cy="88" r="11" fill="#e58aa6"/>
+  <g class="grid"><rect x="136" y="25" width="24" height="24" rx="7" fill="#ee8d78"/><rect x="166" y="25" width="24" height="24" rx="7" fill="#f0a861"/><rect x="196" y="25" width="24" height="24" rx="7" fill="#e2cb62"/><rect x="136" y="55" width="24" height="24" rx="7" fill="#f0a861"/><rect x="166" y="55" width="24" height="24" rx="7" fill="#e2cb62"/><rect x="196" y="55" width="24" height="24" rx="7" fill="#6bb08a"/><rect x="136" y="85" width="24" height="24" rx="7" fill="#e58aa6"/><rect x="166" y="85" width="24" height="24" rx="7" fill="#4a9fa6"/><rect x="196" y="85" width="24" height="24" rx="7" fill="#7fa6e8"/></g>
+</svg>
+{%- when 'align' -%}
+<svg class="art art-align" viewBox="0 0 240 130" aria-hidden="true">
+  {%- assign warm = "#ee8d78,#f0a861,#e2cb62,#f0a861,#e58aa6,#ee8d78" | split: "," -%}
+  {%- assign cool = "#7fa6e8,#4a9fa6,#6bb08a,#4a9fa6,#7fa6e8,#6bb08a" | split: "," -%}
+  <g class="ring a">{% for c in warm %}{% assign r = forloop.index0 | times: 60 %}<ellipse cx="120" cy="34" rx="15" ry="29" fill="{{ c }}" transform="rotate({{ r }} 120 65)"/>{% endfor %}</g>
+  <g class="ring b">{% for c in cool %}{% assign r = forloop.index0 | times: 60 %}<ellipse cx="120" cy="42" rx="9" ry="19" fill="{{ c }}" transform="rotate({{ r }} 120 65)"/>{% endfor %}</g>
+  <circle cx="120" cy="65" r="6" fill="#faf8f3"/>
+</svg>
+{%- endcase -%}

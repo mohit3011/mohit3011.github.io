@@ -1,31 +1,60 @@
----
-layout: compress
----
-
-{% include base_path %}
-
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign p = site.data.profile %}
+<title>{% if page.title %}{{ page.title | strip_html }} | {% endif %}{{ p.name }}</title>
+<meta name="description" content="{{ page.abstract | default: site.description | strip_html | truncate: 200 | escape }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:title" content="{{ page.title | default: p.name | strip_html | escape }}">
+<meta property="og:description" content="{{ page.abstract | default: site.description | strip_html | truncate: 200 | escape }}">
+<meta property="og:image" content="{{ p.photo | absolute_url }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..500;1,8..60,300..500&display=swap">
+<link rel="stylesheet" href="{{ '/css/site.css' | relative_url }}">
+<script>
+(function (d) {
+  d.classList.add('js');
+  try {
+    var t = localStorage.getItem('theme'); if (t) d.dataset.theme = t;
+    if (localStorage.getItem('motion') === 'off') d.classList.add('still');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '/' | relative_url %}{% endif %}
+<header class="nav" id="nav">
+  <a class="brand" href="{{ home }}#main">{{ p.name }}</a>
+  <nav id="menu" aria-label="Main">
+    <a href="{{ home }}#research">Research</a>
+    <a href="{{ home }}#news">News</a>
+    <a href="{{ home }}#publications">Publications</a>
+    <a href="{{ home }}#awards">Awards</a>
+    <a href="{{ home }}#experience">Experience</a>
+  </nav>
+  <div class="tools">
+    <button class="icon" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="half" d="M12 4a8 8 0 0 1 0 16z"/></svg></button>
+    <a class="pill" href="{{ p.cv | relative_url }}">CV</a>
+    <button class="icon burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16"/><path d="M4 15h16"/></svg></button>
+  </div>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer>
+  <div class="wrap">
+    <p class="say">Say hello</p>
+    <a class="mail" href="mailto:{{ p.email }}">{{ p.email }}</a>
+    <ul>{% for l in p.links %}<li><a href="{{ l.url }}" rel="me">{{ l.label }}</a></li>{% endfor %}</ul>
+    <p class="fine"><span>© {{ site.time | date: '%Y' }} {{ p.name }}</span><span>Updated {{ p.updated }}</span></p>
+  </div>
+</footer>
+<script src="{{ '/js/site.js' | relative_url }}"></script>
+</body>
 </html>

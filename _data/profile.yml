@@ -1,0 +1,38 @@
+# PROFILE. Text supports [link](https://url), **bold** and *italic*.
+
+name: "Mohit Chandra"
+intro: "Final-year CS PhD candidate at Georgia Tech, bringing human lived experience into generative AI for mental health."
+photo: /images/profile-web.jpg
+cv: /files/Mohit_CV.pdf
+email: mchandra9@gatech.edu
+location: "Atlanta, GA"
+tagline: "Researcher, photographer, football fan, and part-time home cook."
+updated: "December 2026"
+
+bio:
+  - "I'm a final-year CS PhD candidate in the School of Interactive Computing at [Georgia Tech](https://www.gatech.edu/), advised by [Prof. Munmun De Choudhury](http://www.munmund.net/)."
+  - "My research brings together **natural language processing**, sociology, and psychology to build methods for assessing and integrating **human lived experience** into generative AI used for mental health and social–emotional support."
+  - "My work has appeared at ACL, The Web Conference, NAACL, EMNLP, ACM FAccT, AIES, ICWSM, WebSci, and COLING, and has been featured in [Scientific American](https://www.scientificamerican.com/article/chatbots-medical-questions-language/) and [The World](https://theworld.org/segments/2024/04/04/chatbots-making-mistakes-when-translating-medical-advice-in-some-languages). Before Georgia Tech, I earned a B.Tech (Honours) and M.S. in CSE from [IIIT Hyderabad](https://www.iiit.ac.in/), advised by [Prof. Ponnurangam Kumaraguru](https://precog.iiit.ac.in/) and [Dr. Manish Shrivastava](https://www.iiit.ac.in/people/faculty/m.shrivastava/)."
+
+links:
+  - { label: "Google Scholar", url: "https://scholar.google.co.in/citations?user=aZ9xHEQAAAAJ&hl=en" }
+  - { label: "Semantic Scholar", url: "https://www.semanticscholar.org/author/Mohit-Chandra/32556330" }
+  - { label: "GitHub", url: "https://github.com/mohit3011" }
+  - { label: "LinkedIn", url: "https://www.linkedin.com/in/mohit-chandra-a05508a6" }
+  - { label: "Twitter", url: "https://twitter.com/mohit__30" }
+  - { label: "Instagram", url: "https://instagram.com/mohit_.30" }
+
+# The three research threads. next is the step that leads to the following one.
+threads:
+  - title: "Measuring lived experience"
+    art: measure
+    next: "find the gaps"
+    text: "Metrics for assessing how well generative AI captures and respects human lived experience."
+  - title: "Operationalizing stakeholder insight"
+    art: gather
+    next: "listen to people"
+    text: "Frameworks for eliciting insights from patients, clinicians, and users, and for generating grounded synthetic data."
+  - title: "Aligning with people"
+    art: align
+    next: "check in again"
+    text: "Integrating those insights into model alignment and response generation for safer social–emotional AI."

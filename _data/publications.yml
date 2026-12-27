@@ -1,0 +1,218 @@
+# PUBLICATIONS, newest first (the page groups them by year in this order).
+#   authors:   your name is highlighted automatically; add * for equal contribution
+#   venue:     short label; venueFull (optional) is the long name
+#   selected:  true shows the paper under "Selected"
+#   links:     any of paper, arxiv, pdf, code, data, project, blog, slides, video, page (abstract)
+
+- title: "Remembering Is Not Enough: Evaluating Timing and Omission in Longitudinal AI Mental Health Support"
+  authors: ["Eli Min", "Mohit Chandra", "Aamogh Sawant", "Mengting Tu", "Freya Lin", "Ridwan Shams Khan", "Reigna El-Yashruti", "Christopher L. Smith", "Mark Kalinich", "John Torous", "Munmun De Choudhury"]
+  venue: "Preprint"
+  year: 2026
+  tags: ["Mental health", "LLM evaluation"]
+  links:
+    arxiv: "https://arxiv.org/abs/2611.08721"
+
+- title: "Aligning with Lived Experience: Heterogeneous Benefits of Fine Tuning in Mental Health Support Generation"
+  authors: ["Mohit Chandra", "Nabin Kim", "Eli Min", "Aamogh Sawant", "Tanmay Sutar", "Munmun De Choudhury"]
+  venue: "Preprint"
+  year: 2026
+  selected: true
+  tags: ["Mental health", "Lived experience"]
+  links:
+    arxiv: "https://arxiv.org/abs/2609.21075"
+
+- title: "CliniCIRCA: A Modular LLM Framework for Constructing Longitudinal Mental Health Patient Journeys from Raw EHR Narratives"
+  authors: ["Aiwei Ivy Zhang", "Nimra Ishfaq", "Mohit Chandra", "Santiago Alvarez Lesmes", "Adam Coscia", "Khatiya Chelidze Moon", "Xiaohan Ding", "Munmun De Choudhury"]
+  venue: "Preprint"
+  year: 2026
+  tags: ["Mental health", "Health"]
+  links:
+    arxiv: "https://arxiv.org/abs/2609.19585"
+
+- title: "Reasoning Is Not All You Need: Examining LLMs for Multi-Turn Mental Health Conversations"
+  authors: ["Mohit Chandra*", "Siddharth Sriraman*", "Harneet Singh Khanuja", "Yiqiao Jin", "Munmun De Choudhury"]
+  venue: "ACL 2026"
+  venueFull: "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Main)"
+  year: 2026
+  selected: true
+  tags: ["Mental health", "LLM evaluation"]
+  links:
+    arxiv: "https://arxiv.org/abs/2505.20201"
+
+- title: "Can I Take Another Dose? DoseBench: Evaluating LLM Decision-Making in OTC Dosing QA"
+  authors: ["Maroof Kousar", "Jinsung Han", "Mohit Chandra", "Munmun De Choudhury", "Yibo Hu"]
+  venue: "Preprint"
+  year: 2026
+  tags: ["Health", "LLM evaluation"]
+  links:
+    arxiv: "https://arxiv.org/abs/2606.04262"
+
+- title: "User Perceptions of an LLM-Based Chatbot for Cognitive Reappraisal of Stress: Feasibility Study"
+  authors: ["Ananya Bhattacharjee", "Jina Suh", "Mohit Chandra", "Javier Hernandez"]
+  venue: "JMIR Human Factors"
+  year: 2026
+  tags: ["Mental health"]
+  links:
+    arxiv: "https://arxiv.org/abs/2601.00570"
+
+- title: "MedHalu: Hallucinations in Responses to Healthcare Queries by Large Language Models"
+  authors: ["Vibhor Agarwal", "Yiqiao Jin", "Mohit Chandra", "Munmun De Choudhury", "Srijan Kumar", "Nishanth Sastry"]
+  venue: "ICWSM 2026"
+  venueFull: "International AAAI Conference on Web and Social Media"
+  year: 2026
+  tags: ["Health", "LLM evaluation"]
+  links:
+    paper: "https://ojs.aaai.org/index.php/ICWSM/article/view/42623"
+    arxiv: "https://arxiv.org/abs/2409.19492"
+
+- title: "Towards Experience-Centered AI: A Framework for Integrating Lived Experience in Design and Development"
+  authors: ["Sanjana Gautam", "Mohit Chandra", "Ankolika De", "Tatiana Chakravorti", "Girik Malik", "Munmun De Choudhury"]
+  venue: "AIES 2025"
+  venueFull: "AAAI/ACM Conference on AI, Ethics, and Society"
+  year: 2025
+  selected: true
+  tags: ["Lived experience"]
+  links:
+    paper: "https://ojs.aaai.org/index.php/AIES/article/view/36611"
+    arxiv: "https://arxiv.org/abs/2508.06849"
+
+- title: "A Framework for Situating Innovations, Opportunities, and Challenges in Advancing Vertical Systems with Large AI Models"
+  authors: ["Gaurav Verma", "Jiawei Zhou", "Mohit Chandra", "Srijan Kumar", "Munmun De Choudhury"]
+  venue: "AIES 2025"
+  venueFull: "AAAI/ACM Conference on AI, Ethics, and Society"
+  year: 2025
+  tags: ["LLM evaluation"]
+  links:
+    paper: "https://ojs.aaai.org/index.php/AIES/article/view/36739"
+    arxiv: "https://arxiv.org/abs/2504.02793"
+    project: "https://gaurav22verma.github.io/vertical-systems-with-large-ai-models/"
+
+- title: "From Lived Experience to Insight: Unpacking the Psychological Risks of Using AI Conversational Agents"
+  authors: ["Mohit Chandra", "Suchismita Naik", "Denae Ford", "Ebele Okoli", "Munmun De Choudhury", "Mahsa Ershadi", "Gonzalo Ramos", "Javier Hernandez", "Ananya Bhattacharjee", "Shahed Warreth", "Jina Suh"]
+  venue: "FAccT 2025"
+  venueFull: "ACM Conference on Fairness, Accountability, and Transparency"
+  year: 2025
+  selected: true
+  tags: ["Mental health", "Lived experience"]
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3715275.3732063"
+    arxiv: "https://arxiv.org/abs/2412.07951"
+    pdf: "files/Psych_Risk_Taxonomy.pdf"
+    page: "publication/2025-06-23-AI_Psych_Risk"
+
+- title: "Longitudinal Study on Social and Emotional Use of AI Conversational Agent"
+  authors: ["Mohit Chandra", "Javier Hernandez", "Gonzalo Ramos", "Mahsa Ershadi", "Ananya Bhattacharjee", "Judith Amores", "Ebele Okoli", "Ann Paradiso", "Shahed Warreth", "Jina Suh"]
+  venue: "Preprint"
+  year: 2025
+  selected: true
+  tags: ["Mental health", "AI companionship"]
+  links:
+    arxiv: "https://arxiv.org/abs/2504.14112"
+
+- title: "Lived Experience Not Found: LLMs Struggle to Align with Experts on Addressing Adverse Drug Reactions from Psychiatric Medication Use"
+  authors: ["Mohit Chandra", "Siddharth Sriraman", "Gaurav Verma", "Harneet Singh Khanuja", "Jose Suarez Campayo", "Zihang Li", "Michael L. Birnbaum", "Munmun De Choudhury"]
+  venue: "NAACL 2025"
+  venueFull: "Annual Conference of the Nations of the Americas Chapter of the ACL"
+  year: 2025
+  selected: true
+  tags: ["Mental health", "Lived experience", "LLM evaluation"]
+  links:
+    arxiv: "https://arxiv.org/abs/2410.19155"
+    pdf: "files/llm_adr_paper.pdf"
+    code: "https://github.com/mohit3011/Lived-Experience-Not-Found"
+    blog: "lived_experience_not_found_blog/"
+    page: "publication/2024-10-24-ADR_LLM"
+
+- title: "ReadMe++: Benchmarking Multilingual Language Models for Multi-Domain Readability Assessment"
+  authors: ["Tarek Naous", "Michael J. Ryan", "Anton Lavrouk", "Mohit Chandra", "Wei Xu"]
+  venue: "EMNLP 2024"
+  venueFull: "Conference on Empirical Methods in Natural Language Processing"
+  year: 2024
+  tags: ["Multilingual", "LLM evaluation"]
+  links:
+    paper: "https://aclanthology.org/2024.emnlp-main.682.pdf"
+    arxiv: "https://arxiv.org/abs/2305.14463"
+    page: "publication/2024-09-20-Read_Me_plus_plus"
+
+- title: "Better to Ask in English: Cross-Lingual Evaluation of Large Language Models for Healthcare Queries"
+  authors: ["Yiqiao Jin*", "Mohit Chandra*", "Gaurav Verma", "Yibo Hu", "Munmun De Choudhury", "Srijan Kumar"]
+  venue: "WWW 2024"
+  venueFull: "The ACM Web Conference"
+  year: 2024
+  selected: true
+  tags: ["Health", "Multilingual", "LLM evaluation"]
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3589334.3645643"
+    arxiv: "https://arxiv.org/abs/2310.13132"
+    pdf: "files/better_to_ask_in_english_llm.pdf"
+    page: "publication/2024-03-05-Better_To_Ask_In_English_LLM"
+
+- title: "Understanding the Humans Behind Online Misinformation: An Observational Study Through the Lens of the COVID-19 Pandemic"
+  authors: ["Mohit Chandra", "Anush Mattapalli", "Munmun De Choudhury"]
+  venue: "Preprint"
+  year: 2023
+  tags: ["Online harms"]
+  links:
+    arxiv: "https://arxiv.org/abs/2310.08483"
+
+- title: "What Makes Some Workplaces More Favorable to Remote Work? Unpacking Employee Experiences During COVID-19 Via Glassdoor"
+  authors: ["Mohit Chandra", "Munmun De Choudhury"]
+  venue: "WebSci 2023"
+  venueFull: "ACM Web Science Conference"
+  year: 2023
+  tags: ["Workplace"]
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3578503.3583602"
+    pdf: "files/GlassDoor_Remote_Work.pdf"
+    page: "publication/2023-04-30-Glassdoor_Remote_Work"
+
+- title: "“A Virus Has No Religion”: Analyzing Islamophobia on Twitter During the COVID-19 Outbreak"
+  authors: ["Mohit Chandra*", "Manvith Reddy*", "Shradha Sehgal*", "Saurabh Gupta", "Arun Balaji Buduru", "Ponnurangam Kumaraguru"]
+  venue: "HT 2021"
+  venueFull: "ACM Conference on Hypertext and Social Media"
+  year: 2021
+  tags: ["Online harms"]
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3465336.3475111"
+    pdf: "files/A_Virus_Has_No_Religion.pdf"
+    page: "publication/30-08-2021-A_Virus_Has_No_Religion"
+
+- title: "“Subverting the Jewtocracy”: Online Antisemitism Detection Using Multimodal Deep Learning"
+  authors: ["Mohit Chandra", "Dheeraj Pailla*", "Himanshu Bhatia*", "Aadilmehdi Sanchawala", "Manish Gupta", "Manish Shrivastava", "Ponnurangam Kumaraguru"]
+  venue: "WebSci 2021"
+  venueFull: "ACM Web Science Conference"
+  year: 2021
+  tags: ["Online harms"]
+  links:
+    paper: "https://dl.acm.org/doi/10.1145/3447535.3462502"
+    pdf: "files/Subverting_the_Jewtocracy.pdf"
+    page: "publication/20-05-2021-Subverting-the-Jewtocracy-Online-Antisemitism-Detection-Using-Multimodal-Deep-Learning"
+
+- title: "Towards a More Holistic Approach on Online Abuse and Antisemitism"
+  authors: ["Mohit Chandra"]
+  venue: "MS Thesis"
+  venueFull: "Master's thesis, International Institute of Information Technology Hyderabad"
+  year: 2021
+  tags: ["Online harms"]
+
+- title: "AbuseAnalyzer: Abuse Detection, Severity and Target Prediction for Gab Posts"
+  authors: ["Mohit Chandra", "Ashwin Pathak", "Eesha Dutta", "Paryul Jain", "Manish Gupta", "Manish Shrivastava", "Ponnurangam Kumaraguru"]
+  venue: "COLING 2020"
+  venueFull: "International Conference on Computational Linguistics"
+  year: 2020
+  tags: ["Online harms"]
+  links:
+    paper: "https://aclanthology.org/2020.coling-main.552/"
+    pdf: "files/Abuse_Analyser.pdf"
+    page: "publication/06-12-2020-AbuseAnalyzer-Abuse-Detection-Severity-Target-Prediction-Gab"
+
+- title: "Exact Passive-Aggressive Algorithms for Ordinal Regression Using Interval Labels"
+  authors: ["Naresh Manwani", "Mohit Chandra"]
+  venue: "IEEE TNNLS"
+  venueFull: "IEEE Transactions on Neural Networks and Learning Systems, 31(9)"
+  year: 2020
+  tags: ["Machine learning"]
+  links:
+    paper: "https://ieeexplore.ieee.org/abstract/document/8867949"
+    pdf: "files/Exact_Passive_Aggressive_Algorithms.pdf"
+    page: "publication/2019-10-14-Exact-Passive-Aggressive-Algorithms-for-Ordinal-Regression"

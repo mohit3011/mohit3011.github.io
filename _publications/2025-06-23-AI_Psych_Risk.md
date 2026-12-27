@@ -6,7 +6,7 @@ abstract: 'Recent gains in popularity of AI conversational agents have led to th
 date: '23-06-2025'
 venue: 'Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency (FAccT 2025)'
 paperurl: 'https://dl.acm.org/doi/10.1145/3715275.3732063'
-paperfile: http://mohit3011.github.io/files/Psych_Risk_Taxonomy.pdf
+paperfile: /files/Psych_Risk_Taxonomy.pdf
 authors: '<b>Mohit Chandra</b>, Suchismita Naik, Denae Ford, Ebele Okoli, Munmun De Choudhury, Mahsa Ershadi, Gonzalo Ramos, Javier Hernandez, Ananya Bhattacharjee, Shahed Warreth, Jina Suh'
 citation: ''
 ---

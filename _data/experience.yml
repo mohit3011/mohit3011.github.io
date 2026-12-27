@@ -1,0 +1,46 @@
+# EXPERIENCE, newest first.
+
+- when: "2022 – now"
+  role: "PhD Candidate"
+  org: "Georgia Tech, School of Interactive Computing"
+  text: "Advised by Prof. Munmun De Choudhury."
+
+- when: "2026"
+  role: "Applied Scientist Intern"
+  org: "Microsoft, Outlook × Copilot"
+  text: "AI safety and red-teaming, with Dr. Alex Williams, Dr. Hyeonsu B. Kang, and Dr. Vivian Lai."
+
+- when: "2025 – 2026"
+  role: "Applied Scientist Intern"
+  org: "Amazon, Applied AI"
+  text: "Built a hybrid-LLM routing protocol for agentic tool calls, with Dr. Francesco Carbone and Hitesh Arora."
+
+- when: "2024"
+  role: "Research Intern"
+  org: "Microsoft Research, HCAIX"
+  text: "Studied the psychological effects of conversational AI, with Dr. Jina Suh and Dr. Javier Hernandez."
+
+- when: "2020 – 2022"
+  role: "Software Engineer"
+  org: "Microsoft IDC"
+  text: "Language models for speech recognition and Bing developer answers."
+
+- when: "2021 – 2022"
+  role: "External Research Associate"
+  org: "Georgia Tech"
+  text: "Workplace culture during COVID-19, with Prof. De Choudhury."
+
+- when: "2021 – 2022"
+  role: "External Collaborator"
+  org: "Singapore Management University"
+  text: "Online Islamophobia in South Asia, with Dr. Jisun An."
+
+- when: "2018 – 2020"
+  role: "Research Assistant"
+  org: "IIIT Hyderabad, Precog"
+  text: "Content moderation, hate speech, and antisemitism detection, with Prof. Kumaraguru."
+
+- when: "2017 – 2020"
+  role: "Teaching Assistant"
+  org: "IIIT Hyderabad"
+  text: "AI, software systems, operating systems, and distributed systems."

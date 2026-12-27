@@ -6,7 +6,7 @@ abstract: 'Large language models (LLMs) are transforming the ways the general pu
 date: '05-03-2024'
 venue: 'ACM Web Conference (WWW’24)'
 paperurl: 'https://arxiv.org/abs/2310.13132'
-paperfile: http://mohit3011.github.io/files/better_to_ask_in_english_llm.pdf
+paperfile: /files/better_to_ask_in_english_llm.pdf
 authors: 'Yiqiao Jin*, <b>Mohit Chandra</b>*, Gaurav Verma, Yibo Hu, Munmun De Choudhury, Srijan Kumar<br>(* Authors contributed equally to this research)'
 citation: 'Jin, Y., Chandra, M., Verma, G., Hu, Y., Choudhury, M. D., & Kumar, S. (2023). Better to Ask in English: Cross-Lingual Evaluation of Large Language Models for Healthcare Queries. arXiv [Cs.CL]. Retrieved from http://arxiv.org/abs/2310.13132'
 ---
