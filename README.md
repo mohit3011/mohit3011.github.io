@@ -67,7 +67,7 @@ Copy this block to the top of the list under `PUBLICATIONS`, and delete any line
 
 ### Show it under "Selected"
 
-1. Save a figure from the paper in `images/papers/`, about 640 pixels wide.
+1. Save a figure from the paper in `images/papers/`, about 640 pixels wide. Use one with a white background, because white blends into the page.
 2. Change the first line to `class="pub selected"`.
 3. Add the figure just above the inner `<div>`, with a short description in `alt`:
 
