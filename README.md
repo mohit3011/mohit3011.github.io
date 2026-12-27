@@ -102,7 +102,7 @@ Copy this to the top of the list under `AWARDS` or `EXPERIENCE`:
 | Bio, email or profile links | Edit the `ABOUT` part of `index.html`. |
 | Research directions | Edit the three texts in the `RESEARCH` part. Words inside the triangle are in the `<text>` tags just below them. |
 | "Updated" date | Edit the last lines of `index.html`. |
-| Colors | Edit the list at the top of `style.css`. `--paper` is the page background and `--blue` the news panel. |
+| Colors | Edit the list at the top of `style.css`. `--paper` is the page background and `--purple` the color that appears when you point at a paper. |
 
 ## HTML in one minute
 

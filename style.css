@@ -9,7 +9,8 @@
   --link: #3d5f76;
 
   /* tints */
-  --blue: #dcebf3;
+  --purple: #e8e0f7;
+  --purple-ink: #5b4a96;
 
   --ease: cubic-bezier(.43, .195, .02, 1);
 }
@@ -59,7 +60,7 @@ button, .buttons a {
   cursor: pointer;
   transition: background-color .3s, border-color .3s, color .3s, scale .12s ease-out;
 }
-button:hover, .buttons a:hover { background: var(--blue); border-color: transparent; animation: none; }
+button:hover, .buttons a:hover { background: var(--purple); border-color: transparent; animation: none; }
 button:active, .buttons a:active { scale: .97; }
 [hidden] { display: none !important; }
 
@@ -117,7 +118,6 @@ aside img { display: block; width: 100%; border-radius: 18px; }
 .research:has(.align:hover) .align .halo { transform: scale(1.2) rotate(8deg); }
 
 /* ---------- News ---------- */
-#news { background: var(--blue); border-radius: 18px; padding: 28px 16px 12px 32px; transition: background-color .5s; }
 .news li { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding-block: 7px; }
 .news time { line-height: 27px; }
 
@@ -131,9 +131,7 @@ aside img { display: block; width: 100%; border-radius: 18px; }
 .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: transparent; }
 .filters .gap { width: 1px; margin-inline: 6px; background: var(--line); }
 .note { color: var(--soft); font-size: 15px; margin-bottom: 16px; }
-.pub { --tint: #dcebf3; --shade: #35617c; position: relative; isolation: isolate; padding: 24px 0; background: var(--paper); }
-.pub:nth-child(3n+2 of .pub:not([hidden])) { --tint: #fbe3cf; --shade: #96512a; }
-.pub:nth-child(3n of .pub:not([hidden])) { --tint: #f4ecbd; --shade: #75661a; }
+.pub { position: relative; isolation: isolate; padding: 24px 0; background: var(--paper); }
 .pub.selected { display: grid; grid-template-columns: 236px 1fr; gap: 32px; align-items: start; }
 
 /* "multiply" lets the white of a figure take on the color behind it */
@@ -141,10 +139,10 @@ aside img { display: block; width: 100%; border-radius: 18px; }
 .pub h3 { transition: color .45s var(--ease); }
 
 /* hover: a wash of color sweeps in from the left and fades out to the right */
-.pub::before { content: ""; position: absolute; z-index: -1; inset: 0 -28px; border-radius: 28px; background: linear-gradient(90deg, var(--tint) 30%, transparent); opacity: 0; transform: scaleX(.6); transform-origin: left; transition: opacity .5s var(--ease), transform .8s var(--ease); }
+.pub::before { content: ""; position: absolute; z-index: -1; inset: 0 -28px; border-radius: 28px; background: linear-gradient(90deg, var(--purple) 30%, transparent); opacity: 0; transform: scaleX(.6); transform-origin: left; transition: opacity .5s var(--ease), transform .8s var(--ease); }
 .pub:hover::before, .pub:focus-within::before { opacity: 1; transform: none; }
-.pub:hover h3, .pub:focus-within h3 { color: var(--shade); }
-.pub:hover > img { transform: scale(1.05) rotate(-.8deg); }
+.pub:hover h3, .pub:focus-within h3 { color: var(--purple-ink); }
+.pub:hover > img { transform: scale(1.03); }
 
 .authors { margin-top: 6px; color: var(--soft); font-size: 15px; line-height: 1.5; }
 .authors b { color: var(--ink); }
@@ -193,7 +191,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .buttons a { padding-inline: 4px; }
   .profiles { margin-top: 10px; justify-content: start; gap: 4px 12px; font-size: 14px; }
   .profiles li { white-space: nowrap; }
-  #news { margin-inline: -8px; padding: 24px 12px 10px 20px; }
   .news li, .rows li { grid-template-columns: 1fr; gap: 0; }
   .pub.selected { grid-template-columns: 1fr; gap: 14px; }
   .pub > img { max-width: 300px; object-position: left; }
