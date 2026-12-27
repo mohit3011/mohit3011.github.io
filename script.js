@@ -1,17 +1,6 @@
 // Everything here is an extra: the page is complete without it.
 
 const $ = (id) => document.getElementById(id);
-const NEWS_SHOWN = 6; // how many news items show before "Show older news"
-
-// ---------- News: hide older items behind a button ----------
-const olderNews = [...document.querySelectorAll('.news li')].slice(NEWS_SHOWN);
-olderNews.forEach((item) => { item.hidden = true; });
-$('more-news').hidden = olderNews.length === 0;
-$('more-news').onclick = () => {
-  const open = olderNews[0].hidden;
-  olderNews.forEach((item) => { item.hidden = !open; });
-  $('more-news').textContent = open ? 'Show fewer' : 'Show older news';
-};
 
 // ---------- Publications: Selected, All, and one button per topic ----------
 const papers = [...document.querySelectorAll('.pub')];
@@ -46,7 +35,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
   }, { rootMargin: '0px 0px -8% 0px' });
 
-  document.querySelectorAll('.research, #news, .pub, .rows li').forEach((item) => {
+  document.querySelectorAll('.research, #awards, #news, .pub, #experience li').forEach((item) => {
     if (item.getBoundingClientRect().top < innerHeight && !item.hidden) return; // already on screen
     item.classList.add('reveal', 'wait');
     arrive.observe(item);

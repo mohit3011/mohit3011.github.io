@@ -117,10 +117,13 @@ aside img { display: block; width: 100%; border-radius: 18px; }
 .research:has(.align:hover) .align .halo { transform: scale(1.2) rotate(8deg); }
 
 /* ---------- News ---------- */
-#news { background: var(--blue); border-radius: 18px; padding: 28px 32px; transition: background-color .5s; }
+#news { background: var(--blue); border-radius: 18px; padding: 28px 16px 12px 32px; transition: background-color .5s; }
 .news li { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding-block: 7px; }
 .news time { line-height: 27px; }
-#more-news { margin-top: 14px; }
+
+/* ---------- Lists that scroll: honors and news ---------- */
+.scroll { max-height: 330px; overflow-y: auto; padding-right: 16px; padding-bottom: 36px; scrollbar-width: thin; scrollbar-color: #a9b4ba transparent; -webkit-mask: linear-gradient(#000 calc(100% - 44px), transparent); mask: linear-gradient(#000 calc(100% - 44px), transparent); }
+#awards .scroll { max-height: 200px; }
 
 /* ---------- Publications ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -169,7 +172,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@media print { nav, .filters, button { display: none !important; } }
+@media print { nav, .filters { display: none !important; } .scroll { max-height: none !important; mask: none; } }
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 880px) {
@@ -190,7 +193,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .buttons a { padding-inline: 4px; }
   .profiles { margin-top: 10px; justify-content: start; gap: 4px 12px; font-size: 14px; }
   .profiles li { white-space: nowrap; }
-  #news { margin-inline: -8px; padding: 24px 20px; }
+  #news { margin-inline: -8px; padding: 24px 12px 10px 20px; }
   .news li, .rows li { grid-template-columns: 1fr; gap: 0; }
   .pub.selected { grid-template-columns: 1fr; gap: 14px; }
   .pub > img { max-width: 300px; object-position: left; }

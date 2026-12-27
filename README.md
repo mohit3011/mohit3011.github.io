@@ -6,7 +6,7 @@ My personal website: plain HTML, CSS and JavaScript. There is nothing to install
 | --- | --- |
 | `index.html` | **All the text on the site.** This is the file you will edit almost every time. |
 | `style.css` | Colors, fonts and layout. |
-| `script.js` | Publication filters, "Show older news" and the ease-in as you scroll. |
+| `script.js` | Publication filters and the ease-in as you scroll. |
 | `images/` | Portrait, tab icon, and paper figures in `images/papers/`. |
 | `files/` | CV and paper PDFs. |
 | `lived_experience_not_found_blog/` | The blog post about the NAACL 2025 paper. |
@@ -35,7 +35,7 @@ Copy this line to the top of the list under `NEWS`:
 <li><time>Jan 2027</time> <p>Paper accepted to <b>CHI 2027</b> (<a href="https://arxiv.org/abs/0000.00000">arXiv</a>).</p></li>
 ```
 
-The six newest items show, and the rest go behind "Show older news" by themselves. To show more, change `NEWS_SHOWN` in `script.js`.
+The list scrolls, so you can keep old items.
 
 ## Add a publication
 
