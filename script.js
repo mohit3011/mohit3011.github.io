@@ -1,36 +1,7 @@
 // Everything here is an extra: the page is complete without it.
 
-const root = document.documentElement;
 const $ = (id) => document.getElementById(id);
 const NEWS_SHOWN = 6; // how many news items show before "Show older news"
-
-// ---------- Settings remembered between visits ----------
-const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-
-// ---------- Light / dark button (the site opens in light mode) ----------
-const isDark = () => root.dataset.mode === 'dark';
-const setMode = (mode) => {
-  root.dataset.mode = mode;
-  $('theme').innerHTML = (isDark() ? 'Light' : 'Dark') + '<span> mode</span>';
-};
-$('theme').onclick = () => {
-  setMode(isDark() ? 'light' : 'dark');
-  remember('mode', root.dataset.mode);
-};
-setMode(recall('mode') || 'light');
-$('theme').hidden = false;
-
-// ---------- Pause the drifting colors ----------
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const labelMotion = () => { $('motion').innerHTML = (root.classList.contains('still') ? 'Play' : 'Pause') + '<span> motion</span>'; };
-root.classList.toggle('still', recall('motion') === 'off');
-$('motion').onclick = () => {
-  remember('motion', root.classList.toggle('still') ? 'off' : 'on');
-  labelMotion();
-};
-labelMotion();
-$('motion').hidden = calm;
 
 // ---------- News: hide older items behind a button ----------
 const olderNews = [...document.querySelectorAll('.news li')].slice(NEWS_SHOWN);
@@ -67,7 +38,7 @@ $('filters').hidden = false;
 showPapers('Selected');
 
 // ---------- Sections ease in as they scroll into view ----------
-if (!calm) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const arrive = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
       entry.target.classList.remove('wait');
@@ -75,7 +46,7 @@ if (!calm) {
     });
   }, { rootMargin: '0px 0px -8% 0px' });
 
-  document.querySelectorAll('.threads, #news, .pub, .rows li').forEach((item) => {
+  document.querySelectorAll('.research, #news, .pub, .rows li').forEach((item) => {
     if (item.getBoundingClientRect().top < innerHeight && !item.hidden) return; // already on screen
     item.classList.add('reveal', 'wait');
     arrive.observe(item);

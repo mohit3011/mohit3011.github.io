@@ -6,7 +6,7 @@ My personal website: plain HTML, CSS and JavaScript. There is nothing to install
 | --- | --- |
 | `index.html` | **All the text on the site.** This is the file you will edit almost every time. |
 | `style.css` | Colors, fonts and layout. |
-| `script.js` | Dark mode, publication filters, "Show older news" and the animations. |
+| `script.js` | Publication filters, "Show older news" and the ease-in as you scroll. |
 | `images/` | Portrait, tab icon, and paper figures in `images/papers/`. |
 | `files/` | CV and paper PDFs. |
 | `lived_experience_not_found_blog/` | The blog post about the NAACL 2025 paper. |
@@ -100,9 +100,9 @@ Copy this to the top of the list under `AWARDS` or `EXPERIENCE`:
 | CV | Replace `files/Mohit_CV.pdf`, keeping the same file name. |
 | Photo | Replace `images/profile-web.jpg` with a square image, keeping the same file name. |
 | Bio, email or profile links | Edit the `ABOUT` part of `index.html`. |
-| Research themes | Edit the `RESEARCH` part. The layout expects three. |
+| Research directions | Edit the three texts in the `RESEARCH` part. Words inside the triangle are in the `<text>` tags just below them. |
 | "Updated" date | Edit the last lines of `index.html`. |
-| Colors | Edit the list at the top of `style.css`. In `light-dark(#faf8f3, #15191d)` the first color is for light mode and the second for dark mode. |
+| Colors | Edit the list at the top of `style.css`. `--paper` is the page background and `--blue` the news panel. |
 
 ## HTML in one minute
 
