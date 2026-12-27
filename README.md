@@ -98,7 +98,7 @@ Copy this to the top of the list under `AWARDS` or `EXPERIENCE`:
 | To change | Do this |
 | --- | --- |
 | CV | Replace `files/Mohit_CV.pdf`, keeping the same file name. |
-| Photo | Replace `images/profile-web.jpg` with a square image, keeping the same file name. |
+| Photo | Replace `images/profile-web.jpg` with a square image, keeping the same file name. It shows as a circle, so keep your face near the middle. |
 | Bio, email or profile links | Edit the `ABOUT` part of `index.html`. |
 | Profile icons | They are in `images/icons/`. Get others from [simpleicons.org](https://simpleicons.org) and set `fill="#3d5f76"` in the file. |
 | Research directions | Edit the three texts in the `RESEARCH` part. Words inside the triangle are in the `<text>` tags just below them. |

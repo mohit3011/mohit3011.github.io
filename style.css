@@ -75,8 +75,8 @@ nav a:hover { background-size: 100% 1px; animation: none; }
 .bio { grid-column: 1; }
 .bio p + p { margin-top: 14px; }
 aside { grid-column: 2; grid-row: 1 / span 2; }
-aside img { display: block; width: 100%; border-radius: 18px; }
-.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; text-align: center; }
+aside img { display: block; width: 100%; border-radius: 50%; }
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; text-align: center; }
 .profiles { display: flex; justify-content: space-between; margin-top: 12px; }
 .profiles a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: none; transition: background-color .3s, translate .3s var(--ease); }
 .profiles a:hover { background: #ece5f8; translate: 0 -2px; animation: none; }
