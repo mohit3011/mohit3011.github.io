@@ -65,19 +65,22 @@ Copy this block to the top of the list under `PUBLICATIONS`, and delete any line
 - **PDF:** upload it to `files/` and link to it as above. Avoid spaces in file names.
 - **Preprint accepted?** Change the text in the `venue` line and add the new link.
 
-### Show it under "Selected"
+### Add its figure
 
 1. Save a figure from the paper in `images/papers/`, about 640 pixels wide. Use one with a white background, because white blends into the page.
-2. Change the first line to `class="pub selected"`.
-3. Add the figure just above the inner `<div>`, with a short description in `alt`:
+2. Add it just above the inner `<div>`, with a short description in `alt`:
 
 ```html
-<article class="pub selected" data-topics="Mental health">
+<article class="pub" data-topics="Mental health">
   <img src="images/papers/my-paper.png" loading="lazy" alt="What the figure shows">
   <div>
 ```
 
-To take a paper out of "Selected", remove the word `selected` and the `<img>` line.
+A paper without a figure still lines up with the others.
+
+### Show it under "Selected"
+
+Change the first line to `class="pub selected"`. To take a paper out of "Selected", remove the word `selected`.
 
 ## Add an award or a position
 

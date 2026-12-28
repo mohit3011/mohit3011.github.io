@@ -135,10 +135,11 @@ aside img { display: block; width: 200px; margin-inline: auto; border-radius: 50
 .filters .gap { width: 1px; margin-inline: 6px; background: var(--line); }
 .note { color: var(--soft); font-size: 15px; margin-bottom: 16px; }
 .pub { position: relative; isolation: isolate; padding: 24px 0; background: var(--paper); }
-.pub.selected { display: grid; grid-template-columns: 236px 1fr; gap: 32px; align-items: start; }
+.pub { display: grid; grid-template-columns: 196px 1fr; gap: 32px; align-items: start; }
 
 /* "multiply" lets the white of a figure take on the color behind it */
-.pub > img { width: 100%; max-height: 190px; margin-top: 4px; object-fit: contain; border-radius: 6px; mix-blend-mode: multiply; transition: transform .7s var(--ease); }
+.pub > img { width: 100%; max-height: 160px; margin-top: 4px; object-fit: contain; border-radius: 6px; mix-blend-mode: multiply; transition: transform .7s var(--ease); }
+.pub > div { grid-column: -2; min-width: 0; }
 .pub h3 { transition: color .45s var(--ease); }
 
 /* hover: a wash of color sweeps in from the left and fades out to the right */
@@ -195,8 +196,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .profiles { margin-top: 8px; }
   .profiles a { width: 34px; }
   .news li, .rows li { grid-template-columns: 1fr; gap: 0; }
-  .pub.selected { grid-template-columns: 1fr; gap: 14px; }
-  .pub > img { max-width: 300px; object-position: left; }
+  .pub { grid-template-columns: 1fr; gap: 14px; }
+  .pub > img { max-width: 250px; object-position: left; }
   .pub::before { inset-inline: -12px; border-radius: 18px; }
   section { margin-top: 56px; }
 }
