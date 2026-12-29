@@ -72,6 +72,7 @@ nav a:hover { background-size: 100% 1px; animation: none; }
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: 1fr 248px; gap: 20px 52px; margin-top: 36px; }
 .about h1 { grid-column: 1; }
+.bio p { text-wrap: pretty; } /* no single word alone on the last line */
 .bio { grid-column: 1; }
 .bio p + p { margin-top: 14px; }
 aside { grid-column: 2; grid-row: 1 / span 2; }
