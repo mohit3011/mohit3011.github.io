@@ -165,6 +165,28 @@ details p { margin-top: 6px; line-height: 1.6; }
 .rows span { font-weight: 400; }
 .rows p { color: var(--soft); font-size: 16px; line-height: 1.5; margin-top: 2px; }
 
+/* ---------- Blog post ---------- */
+.post nav, .post main, .post footer { max-width: 720px; }
+.post h1 { margin-top: 36px; font-size: clamp(28px, 4.6vw, 38px); line-height: 1.15; text-wrap: balance; }
+.post h2 { margin: 56px 0 14px; }
+.post h3 { margin: 32px 0 8px; }
+.post main > p + p { margin-top: 14px; }
+.post .authors { margin-top: 18px; }
+.post .authors a { color: var(--ink); background-size: 0 1px; }
+.post .authors a:hover { background-size: 100% 1px; animation: none; }
+.post sup { font-size: 11px; line-height: 0; }
+.post .buttons { display: flex; margin-top: 20px; }
+.post .buttons a { flex: none; min-width: 96px; }
+.post main > ul { margin-top: 16px; }
+.post main > ul li { padding-left: 20px; position: relative; }
+.post main > ul li + li { margin-top: 12px; }
+.post main > ul li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--purple-ink); }
+.post figure { margin: 28px 0; }
+.post figure a { display: block; background: none; }
+.post figure img { display: block; margin-inline: auto; max-height: 460px; width: auto; mix-blend-mode: multiply; }
+.post figcaption { margin-top: 12px; color: var(--soft); font-size: 15px; line-height: 1.5; }
+.post pre { margin: 0 0 14px; padding: 16px 18px; border-radius: 14px; background: var(--purple); font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 72px; padding-block: 24px 40px; color: var(--soft); font-size: 15px; }
 
 /* ---------- Motion ---------- */

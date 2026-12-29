@@ -52,6 +52,8 @@ Copy this block to the top of the list under `PUBLICATIONS`, and delete any line
       <a href="https://arxiv.org/abs/...">arXiv</a>
       <a href="files/my_paper.pdf">PDF</a>
       <a href="https://github.com/...">Code</a>
+      <a href="https://x.com/...">X post</a>
+      <a href="https://www.linkedin.com/posts/...">LinkedIn post</a>
     </p>
     <details>
       <summary>Abstract</summary>
@@ -61,6 +63,7 @@ Copy this block to the top of the list under `PUBLICATIONS`, and delete any line
 </article>
 ```
 
+- **Links:** paper and news links open in a new tab by themselves.
 - **Topics:** separate them with commas and reuse existing names with the same spelling. A topic gets its own filter button once two papers have it.
 - **PDF:** upload it to `files/` and link to it as above. Avoid spaces in file names.
 - **Preprint accepted?** Change the text in the `venue` line and add the new link.
