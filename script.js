@@ -26,6 +26,12 @@ function showPapers(choice) {
 $('filters').hidden = false;
 showPapers('Selected');
 
+// ---------- Paper and news links open in a new tab ----------
+document.querySelectorAll('.links a, #news a').forEach((link) => {
+  link.target = '_blank';
+  link.rel = 'noopener';
+});
+
 // ---------- Sections ease in as they scroll into view ----------
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const arrive = new IntersectionObserver((entries) => {
